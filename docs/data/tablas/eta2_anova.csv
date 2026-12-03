@@ -1,9 +1,9 @@
 numerica,categorica,eta2,F,p_valor
-n_palabras,seniority,0.052,88.8,7.474318366258549e-109
-n_palabras,role_family,0.006,8.3,3.3369532772534454e-10
-n_palabras,job_type,0.001,2.4,0.08665228561008417
-n_palabras,search_country,0.005,15.5,4.784097331600524e-10
-n_habilidades,seniority,0.018,28.8,2.4627672527262734e-34
-n_habilidades,role_family,0.01,13.5,1.8453292685465783e-17
-n_habilidades,job_type,0.0,1.1,0.33553629576447885
+n_palabras,seniority,0.052,88.8,7.474318366258559e-109
+n_palabras,role_family,0.006,8.3,3.336953277253472e-10
+n_palabras,job_type,0.001,2.4,0.08665228561008409
+n_palabras,search_country,0.005,15.5,4.784097331600457e-10
+n_habilidades,seniority,0.018,28.8,2.4627672527262747e-34
+n_habilidades,role_family,0.01,13.5,1.8453292685465154e-17
+n_habilidades,job_type,0.0,1.1,0.335536295764479
 n_habilidades,search_country,0.005,15.5,4.5774488861362563e-10
