@@ -34,8 +34,8 @@ Para correrlas, desde la raíz del proyecto y con el entorno activado:
     pip install pytest
     pytest
 
-Resultado esperado: `7 passed`. El detalle de qué comprueba cada prueba está en el
-[reporte de datos](docs/data/data_summary.md#preprocesamiento-del-texto).
+Resultado esperado: `8 passed`. El detalle de qué comprueba cada prueba está en el
+[reporte de datos](docs/data/data_summary.md#pruebas-tests-de-la-limpieza-del-corpus).
 
 ## Estructura
 - `docs/`: documentos de la metodología TDSP.

@@ -180,11 +180,12 @@ usan para filtrar e interpretar.
 
 ![20 habilidades más pedidas](figuras/03_top_habilidades.png)
 
-SQL (3.600 vacantes) y Python (3.529) lideran con amplia ventaja, seguidas de Communication,
-Data Analysis y Machine Learning. La lista muestra un problema de normalización: *Data
-Analysis* (1.812) y *Data analysis* (863) aparecen como habilidades distintas. Antes de cruzar
-tópicos con habilidades en la Fase 4 habrá que unificar mayúsculas y conservar solo las
-habilidades frecuentes.
+SQL (3.536 vacantes) y Python (3.488) lideran con amplia ventaja, seguidas de Data Analysis
+(2.636), Communication (1.984) y Machine Learning (1.841). Las habilidades se unificaron sin
+distinguir mayúsculas: antes *Data Analysis* y *Data analysis* contaban por separado. Además,
+cada habilidad se cuenta una sola vez por vacante. Algunas variantes con distinta redacción
+siguen separadas (por ejemplo, *Communication* y *Communication Skills*); se agruparán si
+hace falta al cruzar tópicos con habilidades en la Fase 4.
 
 ## Ranking de variables
 
@@ -296,7 +297,7 @@ La limpieza del corpus se validó con una serie de pruebas automáticas, ubicada
 correcto se conoce de antemano y comprueba que la salida coincida. Se cubrieron todos los pasos
 del preprocesamiento:
 
-| Paso de la limpieza | Función | Qué se comprueba?                                                                        |
+| Paso de la limpieza | Función | ¿Qué se comprueba?                                                                        |
 |---|---|------------------------------------------------------------------------------------------|
 | Corrección de codificación | `corregir_codificacion` | `Bachelorâ€™s` pasa a `Bachelor's`, y un texto correcto se mantiene igual                |
 | Texto fijo de LinkedIn | `quitar_boilerplate_linkedin` | Se eliminan "Show more" y "Show less" sin afectar el resto de la descripción             |
@@ -304,10 +305,11 @@ del preprocesamiento:
 | Normalización | `normalizar` | El texto queda en minúsculas y sin enlaces, números ni signos                            |
 | Limpieza completa | `limpiar_texto` | La aplicación conjunta de los pasos produce el texto esperado                            |
 | Filtrado de documentos | `filtrar_documentos_cortos` | Solo se descartan las descripciones de menos de 50 palabras                              |
+| Conteo de habilidades | `habilidades_mas_frecuentes` | *Data Analysis* y *Data analysis* se cuentan como una sola habilidad, una vez por vacante |
 
-Las 7 pruebas se ejecutan correctamente. Estas pruebas también se contemplan para las fases siguientes:
+Las 8 pruebas se ejecutan correctamente. Estas pruebas también se contemplan para las fases siguientes:
 como la Fase 3 parte de este corpus limpio, cualquier modificación posterior a la limpieza debe
-seguir pasandolas. Las instrucciones para ejecutarlas están en el [README](../../README.md#pruebas).
+seguir pasándolas. Las instrucciones para ejecutarlas están en el [README](../../README.md#pruebas).
 
 
 ## Conclusiones clave
