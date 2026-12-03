@@ -289,6 +289,25 @@ vectorizador (`max_df`) y una lista de stopwords del dominio.
 `job_summary_clean` (texto limpio, entrada de BERTopic) y `tokens` (lista de lemas, entrada de
 LDA). La estructura está en el [diccionario de datos](data_dictionary.md).
 
+**Pruebas de la limpieza.** La limpieza de los datos se validó con una serie de pruebas automáticas, ubicadas en
+`tests/test_limpieza.py`. Cada prueba aplica una función a un texto de ejemplo cuyo resultado
+correcto se conoce de antemano y comprueba que la salida coincida. Se cubrieron todos los pasos
+del preprocesamiento:
+
+| Paso de la limpieza | Función | Qué se comprueba?                                                                        |
+|---|---|------------------------------------------------------------------------------------------|
+| Corrección de codificación | `corregir_codificacion` | `Bachelorâ€™s` pasa a `Bachelor's`, y un texto correcto se mantiene igual                |
+| Texto fijo de LinkedIn | `quitar_boilerplate_linkedin` | Se eliminan "Show more" y "Show less" sin afectar el resto de la descripción             |
+| Avisos legales EEO | `quitar_oraciones_eeo` | Se elimina únicamente la oración del aviso legal; el contenido de la vacante se conserva |
+| Normalización | `normalizar` | El texto queda en minúsculas y sin enlaces, números ni signos                            |
+| Limpieza completa | `limpiar_texto` | La aplicación conjunta de los pasos produce el texto esperado                            |
+| Filtrado de documentos | `filtrar_documentos_cortos` | Solo se descartan las descripciones de menos de 50 palabras                              |
+
+Las 7 pruebas se ejecutan correctamente. Estas pruebas también se contemplan para las fases siguientes:
+como la Fase 3 parte de este corpus limpio, cualquier modificación posterior a la limpieza debe
+seguir pasandolas. Las instrucciones para ejecutarlas están en el [README](../../README.md#pruebas).
+
+
 ## Conclusiones clave
 
 1. **El corpus es adecuado para modelar tópicos.** Tras la limpieza quedan 9.612 descripciones
