@@ -141,7 +141,21 @@ def frecuencia_frases(textos: pd.Series, frases: list[str] = FRASES_EEO) -> pd.D
 
 
 def habilidades_mas_frecuentes(corpus: pd.DataFrame, n: int = 20) -> pd.Series:
-    """Las `n` habilidades que aparecen en más vacantes."""
-    habilidades = (corpus["job_skills"].dropna().str.split(",").explode().str.strip())
-    habilidades = habilidades[habilidades != ""]
-    return habilidades.value_counts().head(n)
+    """Las `n` habilidades que aparecen en más vacantes.
+
+    Se unifican las variantes de mayúsculas y espacios ("Data Analysis" = "Data analysis")
+    y cada habilidad cuenta una vez por vacante. Se muestra la grafía más frecuente.
+    """
+    crudas = (corpus["job_skills"].dropna().str.split(",").explode()
+              .str.replace(r"\s+", " ", regex=True).str.strip())
+    crudas = crudas[crudas != ""]
+    df = pd.DataFrame({
+        "vacante": crudas.index,
+        "clave": crudas.str.lower().to_numpy(),
+        "original": crudas.to_numpy(),
+    }).drop_duplicates(["vacante", "clave"])
+    conteo = df["clave"].value_counts().head(n)
+    forma_mas_comun = df.groupby("clave")["original"].agg(lambda s: s.value_counts().idxmax())
+    conteo.index = conteo.index.map(forma_mas_comun)
+    conteo.index.name = "job_skills"
+    return conteo
