@@ -34,16 +34,8 @@ Para correrlas, desde la raíz del proyecto y con el entorno activado:
     pip install pytest
     pytest
 
-Resultado esperado: `7 passed`.
-
-| Función | Qué se comprueba |
-|---|---|
-| `corregir_codificacion` | Arregla caracteres dañados (`â€™` → `'`) |
-| `quitar_boilerplate_linkedin` | Quita "Show more" y "Show less" |
-| `quitar_oraciones_eeo` | Quita el aviso legal de igualdad de oportunidades y conserva el resto |
-| `normalizar` | Minúsculas, sin links, números ni signos |
-| `limpiar_texto` | Todos los pasos anteriores juntos |
-| `filtrar_documentos_cortos` | Descarta descripciones de menos de 50 palabras |
+Resultado esperado: `7 passed`. El detalle de qué comprueba cada prueba está en el
+[reporte de datos](docs/data/data_summary.md#preprocesamiento-del-texto).
 
 ## Estructura
 - `docs/`: documentos de la metodología TDSP.

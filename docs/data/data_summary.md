@@ -289,7 +289,9 @@ vectorizador (`max_df`) y una lista de stopwords del dominio.
 `job_summary_clean` (texto limpio, entrada de BERTopic) y `tokens` (lista de lemas, entrada de
 LDA). La estructura está en el [diccionario de datos](data_dictionary.md).
 
-**Pruebas de la limpieza.** La limpieza de los datos se validó con una serie de pruebas automáticas, ubicadas en
+## Pruebas (tests) de la limpieza del Corpus
+
+La limpieza del corpus se validó con una serie de pruebas automáticas, ubicadas en
 `tests/test_limpieza.py`. Cada prueba aplica una función a un texto de ejemplo cuyo resultado
 correcto se conoce de antemano y comprueba que la salida coincida. Se cubrieron todos los pasos
 del preprocesamiento:
