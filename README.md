@@ -16,9 +16,20 @@ datos publicadas en LinkedIn en 2024, usando modelado de tópicos (LDA, BERTopic
     python -m venv .venv
     source .venv/bin/activate        # Windows: .venv\Scripts\activate
     pip install -e .
-    python scripts/data_acquisition/main.py
+    python scripts/data_acquisition/main.py   # Fase 1: descarga y corpus integrado
+    python scripts/eda/main.py                # Fase 2: análisis exploratorio (tablas y gráficos)
+    python scripts/preprocessing/main.py      # Fase 2: limpieza -> data/processed/corpus_limpio.parquet
+
+El preprocesamiento descarga los recursos de NLTK que falten (stopwords, wordnet, punkt).
 
 ## Estructura
 - `docs/`: documentos de la metodología TDSP.
+  - `business_understanding/project_charter.md`: marco del proyecto (Fase 1).
+  - `data/data_dictionary.md`, `data/data_definition.md`: diccionario y definición de los datos.
+  - `data/data_summary.md`: reporte del análisis exploratorio y del preprocesamiento (Fase 2),
+    con sus gráficos en `data/figuras/` y tablas en `data/tablas/`.
 - `scripts/`: scripts que se ejecutan en cada etapa.
 - `src/topicos_vacantes/`: código del proyecto como paquete de Python.
+  - `database/`: descarga y carga de los datos.
+  - `preprocessing/`: variables derivadas y limpieza del texto.
+  - `visualization/`: estadísticas y gráficos del análisis exploratorio.

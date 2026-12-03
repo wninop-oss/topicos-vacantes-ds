@@ -1,0 +1,6 @@
+,seniority,role_family,job_level,job_type,search_country
+seniority,1.0,0.134,0.198,0.033,0.048
+role_family,0.134,1.0,0.094,0.03,0.041
+job_level,0.198,0.094,1.0,0.041,0.037
+job_type,0.033,0.03,0.041,1.0,0.016
+search_country,0.048,0.041,0.037,0.016,1.0

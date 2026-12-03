@@ -1,0 +1,39 @@
+{
+  "general": {
+    "documentos": 9661,
+    "columnas": 22,
+    "megabytes_texto": 39.4,
+    "documentos_crudos": 12217,
+    "duplicados_removidos": 2556
+  },
+  "calidad": {
+    "nulos_job_summary": 0,
+    "vacios": 0,
+    "menos_de_10_palabras": 1,
+    "menos_de_50_palabras": 49,
+    "con_mojibake": 4,
+    "con_escritura_no_latina": 0,
+    "vacantes_sin_habilidades": 5
+  },
+  "desbalanceo": {
+    "seniority": 78.2,
+    "role_family": 175.1,
+    "search_country": 31.9,
+    "job_level": 7.8,
+    "job_type": 875.6
+  },
+  "reglas_seniority": {
+    "sin_ninguna_regla": 5080,
+    "con_mas_de_una_regla": 400,
+    "senior_y_jefatura": 254,
+    "titulos_con_ai": 175
+  },
+  "cardinalidad": {
+    "company": 3907,
+    "job_location": 1816,
+    "job_title": 6362
+  },
+  "documentos_largos_1500": 107,
+  "pearson_palabras_habilidades": 0.392,
+  "pearson_palabras_caracteres": 0.996
+}

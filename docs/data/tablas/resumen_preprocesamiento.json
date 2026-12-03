@@ -1,0 +1,11 @@
+{
+  "documentos_entrada": 9661,
+  "documentos_descartados_cortos": 49,
+  "documentos_salida": 9612,
+  "vocabulario_crudo": 120095,
+  "vocabulario_lematizado": 37517,
+  "palabras_crudas_total": 5605703,
+  "tokens_total": 3532396,
+  "documentos_con_menos_de_10_tokens": 0,
+  "mojibake_restante": 0
+}
