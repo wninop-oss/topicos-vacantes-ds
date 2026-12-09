@@ -1,0 +1,73 @@
+{
+  "lda": {
+    "k": 15,
+    "max_iter": 50,
+    "perplejidad": 4711.7,
+    "coherencia_cv": 0.6805,
+    "palabras_descartadas_pct": 0.0,
+    "diversidad": 0.773,
+    "topicos_profesionales": 7,
+    "topicos_ruido": 8,
+    "documentos_con_topico_pct": 100.0,
+    "silueta_embeddings": -0.0182,
+    "segundos_entrenamiento": 251.2
+  },
+  "bertopic": {
+    "agrupador": "K-means",
+    "k": 15,
+    "n_topicos": 15,
+    "coherencia_cv": 0.6211,
+    "palabras_descartadas_pct": 0.0,
+    "diversidad": 0.787,
+    "topicos_profesionales": 13,
+    "topicos_ruido": 2,
+    "documentos_con_topico_pct": 100.0,
+    "silueta_embeddings": 0.0118,
+    "silueta_umap": 0.3489,
+    "davies_bouldin_umap": 0.8752,
+    "segundos_entrenamiento": 20.9
+  },
+  "comparacion": {
+    "nmi_lda_vs_bertopic": 0.4038
+  },
+  "despliegue": {
+    "tamano_modelo_mb": 4.52,
+    "coincidencia_con_entrenamiento_pct": 76.0,
+    "ejemplos": [
+      {
+        "texto": "We are looking for a Data Engineer to design and maintain ETL pipelines in AWS. ...",
+        "topico": 1,
+        "similitud": 0.719,
+        "palabras": [
+          "cloud",
+          "azure",
+          "design",
+          "aws",
+          "engineer",
+          "pipeline",
+          "platform",
+          "engineering",
+          "sql",
+          "architecture"
+        ]
+      },
+      {
+        "texto": "As a Data Analyst you will build dashboards in Tableau and Power BI, write SQL q...",
+        "topico": 2,
+        "similitud": 0.699,
+        "palabras": [
+          "analysis",
+          "analyst",
+          "quality",
+          "analytics",
+          "reporting",
+          "tool",
+          "report",
+          "governance",
+          "stakeholder",
+          "data quality"
+        ]
+      }
+    ]
+  }
+}

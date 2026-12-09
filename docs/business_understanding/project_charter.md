@@ -29,6 +29,8 @@ estos perfiles de forma manual no es viable.
     representativos.
   - Cruce de los tópicos con las habilidades (`job_skills`), el nivel del cargo (derivado de
     `job_title`) y el país.
+  - Despliegue del modelo final en una aplicación sencilla que reciba la descripción de una
+    vacante nueva y devuelva su perfil temático más cercano, con las palabras que lo describen.
 - Criterios de éxito: comparar ambos modelos por coherencia, diversidad y cobertura de los
   tópicos, y obtener perfiles que el equipo pueda interpretar y explicar.
 

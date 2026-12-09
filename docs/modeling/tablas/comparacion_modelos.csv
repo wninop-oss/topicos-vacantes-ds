@@ -1,0 +1,11 @@
+metrica,lda_base,bertopic_final
+Número de tópicos,15,15
+Coherencia c_v (misma referencia),0.6805,0.6211
+Diversidad,0.773,0.787
+Tópicos profesionales,7 de 15,13 de 15
+Silueta sobre embeddings (coseno),-0.0182,0.0118
+Vacantes con tópico (%),100.0,100.0
+Perplejidad,4711.7,no aplica
+Silueta sobre UMAP,no aplica,0.3489
+Davies-Bouldin sobre UMAP,no aplica,0.8752
+Tiempo de entrenamiento final (s),251.2,20.9

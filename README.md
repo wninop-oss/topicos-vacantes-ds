@@ -22,6 +22,19 @@ datos publicadas en LinkedIn en 2024, usando modelado de tópicos (LDA, BERTopic
 
 El preprocesamiento descarga los recursos de NLTK que falten (stopwords, wordnet, punkt).
 
+La Fase 3 necesita las librerías de modelado (BERTopic, gensim, sentence-transformers):
+
+    pip install -e ".[modelado]"
+    python scripts/feature_extraction/main.py # Fase 3: bolsa de palabras y embeddings -> artefactos/
+    python scripts/training/main.py           # Fase 3: LDA (base) y BERTopic (final) -> artefactos/
+
+La extracción descarga el modelo `all-MiniLM-L6-v2` de Hugging Face la primera vez. En CPU, los
+embeddings tardan entre 10 y 20 minutos y el entrenamiento cerca de una hora (casi todo es el
+barrido de LDA); con GPU, por ejemplo en Google Colab, es mucho más rápido. Los modelos y
+matrices quedan en `artefactos/`, que no se sube al repositorio porque se regenera con los
+scripts. Si la instalación de `hdbscan` o `umap-learn` falla con la versión más reciente de
+Python, use Python 3.12 o 3.13.
+
 ## Pruebas
 
 Las pruebas verifican que la limpieza del texto (`src/topicos_vacantes/preprocessing/limpieza.py`)
@@ -43,9 +56,16 @@ Resultado esperado: `8 passed`. El detalle de qué comprueba cada prueba está e
   - `data/data_dictionary.md`, `data/data_definition.md`: diccionario y definición de los datos.
   - `data/data_summary.md`: reporte del análisis exploratorio y del preprocesamiento (Fase 2),
     con sus gráficos en `data/figuras/` y tablas en `data/tablas/`.
+  - `modeling/baseline_models.md`, `modeling/model_report.md`: reportes del modelo base (LDA)
+    y del modelo final (BERTopic) (Fase 3), con gráficos en `modeling/figuras/` y tablas en
+    `modeling/tablas/`.
 - `scripts/`: scripts que se ejecutan en cada etapa.
 - `tests/`: pruebas automáticas de la limpieza del texto (se corren con `pytest`).
 - `src/topicos_vacantes/`: código del proyecto como paquete de Python.
   - `database/`: descarga y carga de los datos.
   - `preprocessing/`: variables derivadas y limpieza del texto.
   - `visualization/`: estadísticas y gráficos del análisis exploratorio.
+  - `features/`: extracción de características (bolsa de palabras y embeddings).
+  - `models/`: modelos de tópicos (LDA y BERTopic) y `AsignadorTopicos`, que asigna un tópico
+    a una vacante nueva (lo usará el despliegue).
+  - `evaluation/`: métricas de los modelos (coherencia, diversidad, tópicos profesionales).
