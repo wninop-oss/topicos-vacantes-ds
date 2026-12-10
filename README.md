@@ -47,7 +47,7 @@ Para correrlas, desde la raíz del proyecto y con el entorno activado:
     pip install pytest
     pytest
 
-Resultado esperado: `8 passed`. El detalle de qué comprueba cada prueba está en el
+Resultado esperado: `14 passed`. El detalle de qué comprueba cada prueba está en el
 [reporte de datos](docs/data/data_summary.md#pruebas-tests-de-la-limpieza-del-corpus).
 
 ## Estructura
@@ -60,7 +60,8 @@ Resultado esperado: `8 passed`. El detalle de qué comprueba cada prueba está e
     y del modelo final (BERTopic) (Fase 3), con gráficos en `modeling/figuras/` y tablas en
     `modeling/tablas/`.
 - `scripts/`: scripts que se ejecutan en cada etapa.
-- `tests/`: pruebas automáticas de la limpieza del texto (se corren con `pytest`).
+- `tests/`: pruebas automáticas de la limpieza del texto, las habilidades y la extracción de
+  características (se corren con `pytest`).
 - `src/topicos_vacantes/`: código del proyecto como paquete de Python.
   - `database/`: descarga y carga de los datos.
   - `preprocessing/`: variables derivadas y limpieza del texto.
