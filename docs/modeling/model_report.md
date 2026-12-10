@@ -231,21 +231,21 @@ Las 10 palabras principales de cada tópico, según c-TF-IDF, y el número de va
 
 | Tópico | Vacantes | Palabras principales | Perfil |
 |---|---|---|---|
-| 0 | 1.458 | product, client, analytics, people, help, across, analysis, make, insight, marketing | _por nombrar_ |
-| 1 | 1.365 | cloud, azure, design, aws, engineer, pipeline, platform, engineering, sql, architecture | _por nombrar_ |
-| 2 | 1.364 | analysis, analyst, quality, analytics, reporting, tool, report, governance, stakeholder, data quality | _por nombrar_ |
-| 3 | 980 | database, sql, security, design, oracle, server, software, application, performance, program | _por nombrar_ |
-| 4 | 917 | research, application, university, may, student, program, department, education, science, state | _por nombrar_ |
-| 5 | 868 | learning, machine, machine learning, model, science, one, product, engineering, engineer, software | _por nombrar_ |
-| 6 | 669 | health, clinical, care, research, patient, healthcare, analysis, science, quality, medical | _por nombrar_ |
-| 7 | 649 | data center, center, construction, cable, electrical, equipment, operation, client, network, safety | _por nombrar_ |
-| 8 | 452 | laboratory, medical, patient, result, test, clinical, medical laboratory, health, care, technologist | _por nombrar_ |
-| 9 | 296 | security, privacy, protection, data protection, cybersecurity, legal, one, loss prevention, data loss, law | _por nombrar_ |
-| 10 | 250 | aml, risk, compliance, audit, bsa, bank, financial, bsa aml, range, pay | _por nombrar_ |
-| 11 | 203 | capital one, capital, one, year experience, cloud, please, application, least year, least, engineer | _por nombrar_ |
-| 12 | 112 | volunteer, crowddoing, social, volunteer opportunity, provided volunteermatch, volunteermatch, linkedin good, partnership linkedin, volunteermatch partnership, opportunity provided | _por nombrar_ |
-| 13 | 15 | ontology, capital one, capital, one, semantics, data modeling, modeling, semantic, computational linguistics, linguistics | _por nombrar_ |
-| 14 | 14 | magazine, firm, state, local, state local, federal state, client also, analysis, recruitment hiring, currently | _por nombrar_ |
+| 0 | 1.458 | product, client, analytics, people, help, across, analysis, make, insight, marketing | Analítica de producto y marketing |
+| 1 | 1.365 | cloud, azure, design, aws, engineer, pipeline, platform, engineering, sql, architecture | Ingeniería de datos en la nube |
+| 2 | 1.364 | analysis, analyst, quality, analytics, reporting, tool, report, governance, stakeholder, data quality | Análisis y calidad de datos |
+| 3 | 980 | database, sql, security, design, oracle, server, software, application, performance, program | Administración de bases de datos |
+| 4 | 917 | research, application, university, may, student, program, department, education, science, state | Investigación y sector educativo |
+| 5 | 868 | learning, machine, machine learning, model, science, one, product, engineering, engineer, software | Machine learning e ingeniería de ML |
+| 6 | 669 | health, clinical, care, research, patient, healthcare, analysis, science, quality, medical | Analítica en salud |
+| 7 | 649 | data center, center, construction, cable, electrical, equipment, operation, client, network, safety | Infraestructura de centros de datos |
+| 8 | 452 | laboratory, medical, patient, result, test, clinical, medical laboratory, health, care, technologist | Laboratorio clínico |
+| 9 | 296 | security, privacy, protection, data protection, cybersecurity, legal, one, loss prevention, data loss, law | Seguridad y protección de datos |
+| 10 | 250 | aml, risk, compliance, audit, bsa, bank, financial, bsa aml, range, pay | Cumplimiento y riesgo financiero (AML) |
+| 11 | 203 | capital one, capital, one, year experience, cloud, please, application, least year, least, engineer | Ruido: plantilla de agencia |
+| 12 | 112 | volunteer, crowddoing, social, volunteer opportunity, provided volunteermatch, volunteermatch, linkedin good, partnership linkedin, volunteermatch partnership, opportunity provided | Ruido: avisos de voluntariado |
+| 13 | 15 | ontology, capital one, capital, one, semantics, data modeling, modeling, semantic, computational linguistics, linguistics | Ontologías y semántica (nicho) |
+| 14 | 14 | magazine, firm, state, local, state local, federal state, client also, analysis, recruitment hiring, currently | Sin tema claro |
 
 ![Tamaño de los tópicos](figuras/06_tamano_topicos.png)
 
