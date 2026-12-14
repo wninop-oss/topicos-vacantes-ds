@@ -10,7 +10,7 @@
     "topicos_ruido": 8,
     "documentos_con_topico_pct": 100.0,
     "silueta_embeddings": -0.0182,
-    "segundos_entrenamiento": 251.2
+    "segundos_entrenamiento": 227.3
   },
   "bertopic": {
     "agrupador": "K-means",
@@ -25,7 +25,7 @@
     "silueta_embeddings": 0.0118,
     "silueta_umap": 0.3489,
     "davies_bouldin_umap": 0.8752,
-    "segundos_entrenamiento": 20.9
+    "segundos_entrenamiento": 17.0
   },
   "comparacion": {
     "nmi_lda_vs_bertopic": 0.4038

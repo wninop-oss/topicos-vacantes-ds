@@ -33,6 +33,28 @@ modelado = [
     "bertopic",
     "wordcloud",
 ]
+# Seguimiento de experimentos y pipeline de datos (Fase 4)
+mlops = [
+    "dvc",
+    "mlflow",
+]
+# API de perfiles (lo que instala la imagen de Docker)
+api = [
+    "fastapi",
+    "uvicorn[standard]",
+    "pydantic>=2",
+    "safetensors",
+    "sentence-transformers",
+]
+# Interfaz web sencilla para usuarios no técnicos
+app = [
+    "streamlit>=1.68",
+    "requests",
+]
+pruebas = [
+    "pytest",
+    "httpx",
+]
 
 [tool.setuptools.packages.find]
 where = ["src/"]

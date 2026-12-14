@@ -133,7 +133,7 @@ LDA final, con k = 15 y 50 iteraciones:
 | Tópicos profesionales | 7 de 15 (47%) |
 | Vacantes con tópico | 100% (LDA siempre asigna alguno) |
 | Silueta sobre embeddings | **−0,0182** |
-| Tiempo de entrenamiento | 251 segundos (CPU) |
+| Tiempo de entrenamiento | 227 segundos (CPU) |
 
 Los 15 tópicos, con sus 10 palabras principales y el número de vacantes en las que cada uno es
 el dominante:

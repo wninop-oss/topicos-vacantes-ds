@@ -8,7 +8,9 @@
   mismas palabras que LDA (y la coherencia sea comparable), su vectorizador usa el vocabulario
   de la bolsa de palabras, sin cuatro términos corporativos muy frecuentes.
 """
+import json
 import re
+from pathlib import Path
 
 import numpy as np
 from sklearn.decomposition import LatentDirichletAllocation
@@ -93,9 +95,13 @@ def guardar_bertopic(modelo, ruta, nombre_embeddings: str) -> None:
                 save_embedding_model=nombre_embeddings)
 
 
-# --- Uso del modelo final (lo que usará el despliegue) -----------------------------------
+# --- Uso del modelo final (lo que usa el despliegue) -------------------------------------
 class AsignadorTopicos:
     """Asigna un tópico a la descripción de una vacante nueva.
+
+    Lee directamente los archivos que deja `guardar_bertopic` (centroides en
+    `topic_embeddings.safetensors` y palabras en `topics.json`), sin cargar BERTopic, UMAP ni
+    HDBSCAN. Así el despliegue solo necesita el modelo de embeddings.
 
     Aplica la misma limpieza de la Fase 2, calcula el embedding por fragmentos y elige el
     tópico cuyo centroide es más parecido (similitud coseno). El grupo -1 ("sin tópico") se
@@ -107,19 +113,34 @@ class AsignadorTopicos:
         asignador.asignar(["We are looking for a data engineer with Spark and AWS..."])
     """
 
-    def __init__(self, ruta_modelo):
-        from bertopic import BERTopic
+    def __init__(self, ruta_modelo, modelo_embeddings=None):
+        from safetensors.numpy import load_file
 
-        from topicos_vacantes.features import cargar_modelo_embeddings
-        from topicos_vacantes.features.representaciones import NOMBRE_MODELO_EMBEDDINGS
-
-        self.modelo = BERTopic.load(str(ruta_modelo))
-        self.embeddings = cargar_modelo_embeddings(NOMBRE_MODELO_EMBEDDINGS)
-        ids = sorted(t for t in self.modelo.get_topics() if t != -1)
-        desplazamiento = int(-1 in self.modelo.get_topics())  # la fila 0 es el grupo -1, si existe
-        centroides = np.asarray(self.modelo.topic_embeddings_)[[t + desplazamiento for t in ids]]
+        ruta = Path(ruta_modelo)
+        info = json.loads((ruta / "topics.json").read_text(encoding="utf-8"))
+        config = json.loads((ruta / "config.json").read_text(encoding="utf-8"))
+        desplazamiento = int(info.get("_outliers", 0))  # la fila 0 es el grupo -1, si existe
+        ids = sorted(int(t) for t in info["topic_representations"] if int(t) != -1)
+        centroides = load_file(ruta / "topic_embeddings.safetensors")["topic_embeddings"]
+        centroides = centroides[[t + desplazamiento for t in ids]]
         self._ids = np.asarray(ids)
         self._centroides = centroides / np.linalg.norm(centroides, axis=1, keepdims=True)
+        self.palabras = {t: [p for p, _ in info["topic_representations"][str(t)]][:10] for t in ids}
+        self.nombre_embeddings = config.get("embedding_model") or "sentence-transformers/all-MiniLM-L6-v2"
+        self._embeddings = modelo_embeddings
+
+    @property
+    def embeddings(self):
+        """Modelo de embeddings; se carga la primera vez que se necesita."""
+        if self._embeddings is None:
+            from topicos_vacantes.features import cargar_modelo_embeddings
+
+            self._embeddings = cargar_modelo_embeddings(self.nombre_embeddings)
+        return self._embeddings
+
+    @property
+    def ids(self) -> list[int]:
+        return self._ids.tolist()
 
     def topicos_de_vectores(self, vectores: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
         """Tópico más parecido y su similitud para embeddings ya calculados (norma 1)."""
@@ -134,6 +155,5 @@ class AsignadorTopicos:
 
         vectores = calcular_embeddings([limpiar_texto(d) for d in descripciones], self.embeddings)
         topicos, similitudes = self.topicos_de_vectores(vectores)
-        return [{"topico": int(t), "similitud": round(float(s), 3),
-                 "palabras": [p for p, _ in self.modelo.get_topic(int(t))][:10]}
+        return [{"topico": int(t), "similitud": round(float(s), 3), "palabras": self.palabras[int(t)]}
                 for t, s in zip(topicos, similitudes)]

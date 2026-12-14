@@ -1,0 +1,13 @@
+{
+  "k": 15,
+  "max_iter": 50,
+  "perplejidad": 4711.7,
+  "coherencia_cv": 0.6805,
+  "palabras_descartadas_pct": 0.0,
+  "diversidad": 0.773,
+  "topicos_profesionales": 7,
+  "topicos_ruido": 8,
+  "documentos_con_topico_pct": 100.0,
+  "silueta_embeddings": -0.0182,
+  "segundos_entrenamiento": 227.3
+}

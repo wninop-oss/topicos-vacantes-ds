@@ -15,6 +15,11 @@ artefactos/
 *.parquet
 *.safetensors
 
+# MLflow en local (experimentos y modelos registrados; ver docs/deployment/deploymentdoc.md)
+mlflow.db
+mlruns/
+mlartifacts/
+
 # Entornos y archivos locales
 .venv/
 .ipynb_checkpoints/

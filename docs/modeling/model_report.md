@@ -15,7 +15,7 @@ que comparten, y describe cada tópico con las mismas palabras que el modelo bas
 | Coherencia c_v | **0,6805** | 0,6211 |
 | Diversidad | 0,773 | **0,787** |
 | Vacantes con tópico | 100% | 100% |
-| Tiempo de entrenamiento (CPU) | 251 s | **21 s** |
+| Tiempo de entrenamiento (CPU) | 227 s | **17 s** |
 
 Frente al modelo base, BERTopic **tiene más tópicos útiles** (13 de 15 según la heurística
 automática y 11 a 12 en la revisión manual, frente a 7 a 9 de LDA) y es el único con **silueta
@@ -195,7 +195,7 @@ exactitud ni F1 porque no hay variable objetivo.
 | Perplejidad | 4.711,7 | no aplica | Solo LDA |
 | Silueta sobre UMAP | no aplica | 0,3489 | Solo BERTopic |
 | Davies-Bouldin sobre UMAP | no aplica | 0,8752 | Solo BERTopic |
-| Tiempo de entrenamiento final (CPU) | 251 s | 21 s | Sí |
+| Tiempo de entrenamiento final (CPU) | 227 s | 17 s | Sí |
 
 La coincidencia entre las asignaciones de ambos modelos (información mutua normalizada, NMI) es
 de **0,4038** (0 = independientes, 1 = idénticas).
@@ -222,7 +222,7 @@ de **0,4038** (0 = independientes, 1 = idénticas).
 - **Coincidencia entre modelos (NMI = 0,4038).** Los dos modelos coinciden solo en parte en cómo
   organizan las vacantes, lo que confirma que agrupar por palabras y agrupar por significado no es lo
   mismo en este corpus.
-- **Costo.** BERTopic entrena en 21 segundos frente a 251 de LDA. Su costo está en los
+- **Costo.** BERTopic entrena en 17 segundos frente a 227 de LDA. Su costo está en los
   embeddings (17 minutos en CPU), que se calculan una sola vez.
 
 ### Tópicos del modelo final
