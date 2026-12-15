@@ -1,0 +1,141 @@
+# Pipeline del proyecto (DVC). Cada etapa declara de qué depende y qué produce; `dvc repro`
+# vuelve a ejecutar solo las etapas cuyas dependencias cambiaron. Los datos y modelos quedan
+# versionados en el remoto de DVC (DagsHub); las tablas y figuras de docs/ quedan en Git
+# (cache: false). Detalle en docs/deployment/deploymentdoc.md.
+stages:
+  adquisicion:
+    cmd: python scripts/data_acquisition/main.py
+    deps:
+      - scripts/data_acquisition/main.py
+      - src/topicos_vacantes/database
+    outs:
+      - data/raw
+      - data/processed/corpus.parquet
+
+  eda:
+    cmd: python scripts/eda/main.py
+    deps:
+      - scripts/eda/main.py
+      - data/raw
+      - data/processed/corpus.parquet
+      - src/topicos_vacantes/preprocessing/etiquetas.py
+      - src/topicos_vacantes/visualization
+    outs:
+      - docs/data/figuras/01_categoricas.png: {cache: false}
+      - docs/data/figuras/02_numericas.png: {cache: false}
+      - docs/data/figuras/03_top_habilidades.png: {cache: false}
+      - docs/data/figuras/04_palabras_vs_habilidades.png: {cache: false}
+      - docs/data/figuras/05_cramers_v.png: {cache: false}
+      - docs/data/figuras/06_cajas_por_grupo.png: {cache: false}
+      - docs/data/tablas/faltantes_por_columna.csv: {cache: false}
+      - docs/data/tablas/frases_eeo.csv: {cache: false}
+      - docs/data/tablas/frecuencias_job_level.csv: {cache: false}
+      - docs/data/tablas/frecuencias_job_type.csv: {cache: false}
+      - docs/data/tablas/frecuencias_role_family.csv: {cache: false}
+      - docs/data/tablas/frecuencias_search_country.csv: {cache: false}
+      - docs/data/tablas/frecuencias_seniority.csv: {cache: false}
+      - docs/data/tablas/top_empresas.csv: {cache: false}
+      - docs/data/tablas/descriptivos_numericas.csv: {cache: false}
+      - docs/data/tablas/longitud_por_seniority.csv: {cache: false}
+      - docs/data/tablas/top_habilidades.csv: {cache: false}
+      - docs/data/tablas/cramers_v.csv: {cache: false}
+      - docs/data/tablas/eta2_anova.csv: {cache: false}
+    metrics:
+      - docs/data/tablas/resumen_eda.json: {cache: false}
+
+  preprocesamiento:
+    cmd: python scripts/preprocessing/main.py
+    deps:
+      - scripts/preprocessing/main.py
+      - data/processed/corpus.parquet
+      - src/topicos_vacantes/preprocessing
+      - src/topicos_vacantes/visualization
+    outs:
+      - data/processed/corpus_limpio.parquet
+      - docs/data/figuras/07_tokens_antes_despues.png: {cache: false}
+      - docs/data/tablas/eeo_antes_despues.csv: {cache: false}
+      - docs/data/tablas/descriptivos_tokens.csv: {cache: false}
+      - docs/data/tablas/top_tokens_limpios.csv: {cache: false}
+    metrics:
+      - docs/data/tablas/resumen_preprocesamiento.json: {cache: false}
+
+  caracteristicas:
+    cmd: python scripts/feature_extraction/main.py
+    deps:
+      - scripts/feature_extraction/main.py
+      - data/processed/corpus_limpio.parquet
+      - src/topicos_vacantes/features
+    outs:
+      - artefactos/X_bow.npz
+      - artefactos/X_embeddings.npy
+      - artefactos/vectorizer_bow.pkl
+      - docs/modeling/figuras/01_diagnostico_embeddings.png: {cache: false}
+      - docs/modeling/tablas/bow_top_terminos.csv: {cache: false}
+    metrics:
+      - docs/modeling/tablas/resumen_caracteristicas.json: {cache: false}
+
+  entrenar_lda:
+    cmd: python scripts/training/main.py --etapa lda
+    deps:
+      - scripts/training/main.py
+      - data/processed/corpus_limpio.parquet
+      - artefactos/X_bow.npz
+      - artefactos/X_embeddings.npy
+      - artefactos/vectorizer_bow.pkl
+      - src/topicos_vacantes/models
+      - src/topicos_vacantes/evaluation
+      - src/topicos_vacantes/training
+    outs:
+      - artefactos/lda_final.pkl
+      - docs/modeling/figuras/02_barrido_lda.png: {cache: false}
+      - docs/modeling/tablas/barrido_lda.csv: {cache: false}
+      - docs/modeling/tablas/topicos_lda.csv: {cache: false}
+    metrics:
+      - docs/modeling/tablas/resumen_lda.json: {cache: false}
+
+  entrenar_bertopic:
+    cmd: python scripts/training/main.py --etapa bertopic
+    deps:
+      - scripts/training/main.py
+      - data/processed/corpus_limpio.parquet
+      - artefactos/X_bow.npz
+      - artefactos/X_embeddings.npy
+      - artefactos/vectorizer_bow.pkl
+      - artefactos/lda_final.pkl
+      - docs/modeling/tablas/resumen_lda.json
+      - src/topicos_vacantes/models
+      - src/topicos_vacantes/evaluation
+      - src/topicos_vacantes/training
+    outs:
+      - artefactos/bertopic_final
+      - artefactos/corpus_topicos.parquet
+      - docs/modeling/figuras/03_barrido_bertopic_hdbscan.png: {cache: false}
+      - docs/modeling/figuras/04_barrido_bertopic_kmeans.png: {cache: false}
+      - docs/modeling/figuras/05_comparacion_modelos.png: {cache: false}
+      - docs/modeling/figuras/06_tamano_topicos.png: {cache: false}
+      - docs/modeling/tablas/barrido_bertopic_hdbscan.csv: {cache: false}
+      - docs/modeling/tablas/barrido_bertopic_kmeans.csv: {cache: false}
+      - docs/modeling/tablas/topicos_bertopic.csv: {cache: false}
+      - docs/modeling/tablas/comparacion_modelos.csv: {cache: false}
+    metrics:
+      - docs/modeling/tablas/resumen_modelos.json: {cache: false}
+
+  perfiles:
+    cmd: python scripts/deployment/construir_perfiles.py
+    deps:
+      - scripts/deployment/construir_perfiles.py
+      - artefactos/bertopic_final
+      - artefactos/corpus_topicos.parquet
+      - artefactos/X_embeddings.npy
+      - src/topicos_vacantes/deployment/perfiles.py
+      - src/topicos_vacantes/visualization/estadisticas.py
+    outs:
+      - artefactos/perfiles.json
+
+plots:
+  - docs/modeling/tablas/barrido_lda.csv:
+      x: k
+      y: coherencia_cv
+  - docs/modeling/tablas/barrido_bertopic_kmeans.csv:
+      x: k
+      y: silueta_embeddings

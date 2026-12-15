@@ -1,0 +1,401 @@
+schema: '2.0'
+stages:
+  adquisicion:
+    cmd: python scripts/data_acquisition/main.py
+    deps:
+    - path: scripts/data_acquisition/main.py
+      hash: md5
+      md5: c8ce0e2c5c52458771ebb0e48039804c
+      size: 1009
+    - path: src/topicos_vacantes/database
+      hash: md5
+      md5: fd575c3afff43975b4738aa01c64aaab.dir
+      size: 1696
+      nfiles: 2
+    outs:
+    - path: data/processed/corpus.parquet
+      hash: md5
+      md5: 8cf09df21166a68daa37bc51cbf84e22
+      size: 23961967
+    - path: data/raw
+      hash: md5
+      md5: aa61c2f070aae53178602e8d875e5aea.dir
+      size: 64489596
+      nfiles: 3
+  eda:
+    cmd: python scripts/eda/main.py
+    deps:
+    - path: data/processed/corpus.parquet
+      hash: md5
+      md5: 8cf09df21166a68daa37bc51cbf84e22
+      size: 23961967
+    - path: data/raw
+      hash: md5
+      md5: aa61c2f070aae53178602e8d875e5aea.dir
+      size: 64489596
+      nfiles: 3
+    - path: scripts/eda/main.py
+      hash: md5
+      md5: c6e1845a79ecf57e3ad0519735679304
+      size: 6980
+    - path: src/topicos_vacantes/preprocessing/etiquetas.py
+      hash: md5
+      md5: 5b4ef28d1b41978031a255fbbd1795ba
+      size: 3275
+    - path: src/topicos_vacantes/visualization
+      hash: md5
+      md5: 5e50d65d7221afc68873b47c44a6d167.dir
+      size: 13510
+      nfiles: 3
+    outs:
+    - path: docs/data/figuras/01_categoricas.png
+      hash: md5
+      md5: 51b21ac989af23c8d0955e89e17e0f03
+      size: 62719
+    - path: docs/data/figuras/02_numericas.png
+      hash: md5
+      md5: 5e246ac84d32e1b37d24ee7d232ce523
+      size: 64705
+    - path: docs/data/figuras/03_top_habilidades.png
+      hash: md5
+      md5: e370743229edd2ccbb5c16ee5299ad08
+      size: 50494
+    - path: docs/data/figuras/04_palabras_vs_habilidades.png
+      hash: md5
+      md5: b1b30487ad4f4c022f47a715f476f126
+      size: 154756
+    - path: docs/data/figuras/05_cramers_v.png
+      hash: md5
+      md5: ef9acae1638d4e46189ed3e4b60cbfde
+      size: 41000
+    - path: docs/data/figuras/06_cajas_por_grupo.png
+      hash: md5
+      md5: 9dc3af19f01b0d87086fd9abee0962bf
+      size: 98699
+    - path: docs/data/tablas/cramers_v.csv
+      hash: md5
+      md5: 2ec24014b21d98f5d27a047ff12a37eb
+      size: 251
+    - path: docs/data/tablas/descriptivos_numericas.csv
+      hash: md5
+      md5: 49b2cdf272e485f3cd4775176a6f70c2
+      size: 292
+    - path: docs/data/tablas/eta2_anova.csv
+      hash: md5
+      md5: 491f7a66019dbc002f2d9ef7c7f681e1
+      size: 483
+    - path: docs/data/tablas/faltantes_por_columna.csv
+      hash: md5
+      md5: 5aa17cdd521ee1bd3943401939cfe1b7
+      size: 420
+    - path: docs/data/tablas/frases_eeo.csv
+      hash: md5
+      md5: 101d037ae4360ace59cece747e15974a
+      size: 208
+    - path: docs/data/tablas/frecuencias_job_level.csv
+      hash: md5
+      md5: b7cad78a0d16eb86c6e7b1d8fd13e069
+      size: 73
+    - path: docs/data/tablas/frecuencias_job_type.csv
+      hash: md5
+      md5: 221d0807a6a38dc7f5cb5823d3d45949
+      size: 76
+    - path: docs/data/tablas/frecuencias_role_family.csv
+      hash: md5
+      md5: e876be41c15f333c4cc5dc6bbc6a85a5
+      size: 188
+    - path: docs/data/tablas/frecuencias_search_country.csv
+      hash: md5
+      md5: 43164965e67155df507525e7e1140512
+      size: 117
+    - path: docs/data/tablas/frecuencias_seniority.csv
+      hash: md5
+      md5: b7bf281eaf1e38aae35470e26de4ef21
+      size: 173
+    - path: docs/data/tablas/longitud_por_seniority.csv
+      hash: md5
+      md5: 4b30419dad6e13a4defd7e27ab8a0e48
+      size: 175
+    - path: docs/data/tablas/resumen_eda.json
+      hash: md5
+      md5: 2d32dca724fb7fe9d1aebb02222a4b85
+      size: 881
+    - path: docs/data/tablas/top_empresas.csv
+      hash: md5
+      md5: c94dda8dd0c44c3c96da53e1b8b9f800
+      size: 196
+    - path: docs/data/tablas/top_habilidades.csv
+      hash: md5
+      md5: ac2e062984641fb3164145ad20aa7ee7
+      size: 381
+  preprocesamiento:
+    cmd: python scripts/preprocessing/main.py
+    deps:
+    - path: data/processed/corpus.parquet
+      hash: md5
+      md5: 8cf09df21166a68daa37bc51cbf84e22
+      size: 23961967
+    - path: scripts/preprocessing/main.py
+      hash: md5
+      md5: 0cfc037bacbd0982cf5c21071ae4ec14
+      size: 4771
+    - path: src/topicos_vacantes/preprocessing
+      hash: md5
+      md5: 71cae3785377a5c88f296a641bc6ae2e.dir
+      size: 8536
+      nfiles: 3
+    - path: src/topicos_vacantes/visualization
+      hash: md5
+      md5: 5e50d65d7221afc68873b47c44a6d167.dir
+      size: 13510
+      nfiles: 3
+    outs:
+    - path: data/processed/corpus_limpio.parquet
+      hash: md5
+      md5: d8cf22c50fabc3efe3513b1bd344e2e3
+      size: 48936478
+    - path: docs/data/figuras/07_tokens_antes_despues.png
+      hash: md5
+      md5: 110189f9522b50c7f9d01e2a9e04f932
+      size: 74187
+    - path: docs/data/tablas/descriptivos_tokens.csv
+      hash: md5
+      md5: 86879eb0659cd742d7d8a14ffc1b0872
+      size: 94
+    - path: docs/data/tablas/eeo_antes_despues.csv
+      hash: md5
+      md5: bb0458acb5f24c7cab769a6bdf4d898d
+      size: 292
+    - path: docs/data/tablas/resumen_preprocesamiento.json
+      hash: md5
+      md5: f609afc5aee7990731404c25431d766a
+      size: 297
+    - path: docs/data/tablas/top_tokens_limpios.csv
+      hash: md5
+      md5: 57837b9ef2133369238c616b92960c93
+      size: 366
+  caracteristicas:
+    cmd: python scripts/feature_extraction/main.py
+    deps:
+    - path: data/processed/corpus_limpio.parquet
+      hash: md5
+      md5: d8cf22c50fabc3efe3513b1bd344e2e3
+      size: 48936478
+    - path: scripts/feature_extraction/main.py
+      hash: md5
+      md5: 7742e1272c023d90251dce559fc51842
+      size: 7077
+    - path: src/topicos_vacantes/features
+      hash: md5
+      md5: 233b444b1a95b5f17cb04de2460db896.dir
+      size: 4561
+      nfiles: 2
+    outs:
+    - path: artefactos/X_bow.npz
+      hash: md5
+      md5: 7e74979f6e6d9d123750a397ce0dfbf5
+      size: 7506946
+    - path: artefactos/X_embeddings.npy
+      hash: md5
+      md5: 82911142a69d765c13d5ae836a58bb7e
+      size: 14764160
+    - path: artefactos/vectorizer_bow.pkl
+      hash: md5
+      md5: b6ff66e163e16c85fcdbe3b2f2bcdb58
+      size: 559126
+    - path: docs/modeling/figuras/01_diagnostico_embeddings.png
+      hash: md5
+      md5: d85d764fafcc7db3bde5b4b9a71664d3
+      size: 49786
+    - path: docs/modeling/tablas/bow_top_terminos.csv
+      hash: md5
+      md5: 3741de90dd994ab9f0ff85d84f4e1724
+      size: 281
+    - path: docs/modeling/tablas/resumen_caracteristicas.json
+      hash: md5
+      md5: 1a789acae5e94ba7e7f913865ac7a54e
+      size: 787
+  entrenar_lda:
+    cmd: python scripts/training/main.py --etapa lda
+    deps:
+    - path: artefactos/X_bow.npz
+      hash: md5
+      md5: 7e74979f6e6d9d123750a397ce0dfbf5
+      size: 7506946
+    - path: artefactos/X_embeddings.npy
+      hash: md5
+      md5: 82911142a69d765c13d5ae836a58bb7e
+      size: 14764160
+    - path: artefactos/vectorizer_bow.pkl
+      hash: md5
+      md5: b6ff66e163e16c85fcdbe3b2f2bcdb58
+      size: 559126
+    - path: data/processed/corpus_limpio.parquet
+      hash: md5
+      md5: d8cf22c50fabc3efe3513b1bd344e2e3
+      size: 48936478
+    - path: scripts/training/main.py
+      hash: md5
+      md5: e838ea7f0df2f34dde25d83e9a4a7445
+      size: 23423
+    - path: src/topicos_vacantes/evaluation
+      hash: md5
+      md5: fd8540daf76fd2cb329b415dc4e6adde.dir
+      size: 5089
+      nfiles: 2
+    - path: src/topicos_vacantes/models
+      hash: md5
+      md5: 0f52f629e2a07cb2227a4259bafee644.dir
+      size: 8428
+      nfiles: 2
+    - path: src/topicos_vacantes/training
+      hash: md5
+      md5: 2c5e26e877749c07cc0649876c2d6be4.dir
+      size: 3864
+      nfiles: 2
+    outs:
+    - path: artefactos/lda_final.pkl
+      hash: md5
+      md5: aaa3dde806cfba63ee5450beed2da693
+      size: 7492843
+    - path: docs/modeling/figuras/02_barrido_lda.png
+      hash: md5
+      md5: 6538af727fba2527085d7ac40ecfa170
+      size: 66170
+    - path: docs/modeling/tablas/barrido_lda.csv
+      hash: md5
+      md5: a15877b4f955535eb578aaab28a5c493
+      size: 214
+    - path: docs/modeling/tablas/resumen_lda.json
+      hash: md5
+      md5: f6186cb42cd2c15111d037a6c1eb21ea
+      size: 299
+    - path: docs/modeling/tablas/topicos_lda.csv
+      hash: md5
+      md5: 5ca15dc590b7802ab3e4ebdcdecc83de
+      size: 1657
+  entrenar_bertopic:
+    cmd: python scripts/training/main.py --etapa bertopic
+    deps:
+    - path: artefactos/X_bow.npz
+      hash: md5
+      md5: 7e74979f6e6d9d123750a397ce0dfbf5
+      size: 7506946
+    - path: artefactos/X_embeddings.npy
+      hash: md5
+      md5: 82911142a69d765c13d5ae836a58bb7e
+      size: 14764160
+    - path: artefactos/lda_final.pkl
+      hash: md5
+      md5: aaa3dde806cfba63ee5450beed2da693
+      size: 7492843
+    - path: artefactos/vectorizer_bow.pkl
+      hash: md5
+      md5: b6ff66e163e16c85fcdbe3b2f2bcdb58
+      size: 559126
+    - path: data/processed/corpus_limpio.parquet
+      hash: md5
+      md5: d8cf22c50fabc3efe3513b1bd344e2e3
+      size: 48936478
+    - path: docs/modeling/tablas/resumen_lda.json
+      hash: md5
+      md5: f6186cb42cd2c15111d037a6c1eb21ea
+      size: 299
+    - path: scripts/training/main.py
+      hash: md5
+      md5: e838ea7f0df2f34dde25d83e9a4a7445
+      size: 23423
+    - path: src/topicos_vacantes/evaluation
+      hash: md5
+      md5: fd8540daf76fd2cb329b415dc4e6adde.dir
+      size: 5089
+      nfiles: 2
+    - path: src/topicos_vacantes/models
+      hash: md5
+      md5: 0f52f629e2a07cb2227a4259bafee644.dir
+      size: 8428
+      nfiles: 2
+    - path: src/topicos_vacantes/training
+      hash: md5
+      md5: 2c5e26e877749c07cc0649876c2d6be4.dir
+      size: 3864
+      nfiles: 2
+    outs:
+    - path: artefactos/bertopic_final
+      hash: md5
+      md5: f28f234bc391042e4feac6abba6de627.dir
+      size: 4521178
+      nfiles: 5
+    - path: artefactos/corpus_topicos.parquet
+      hash: md5
+      md5: 15730ded3f861a2e317b852fb235e14e
+      size: 41965524
+    - path: docs/modeling/figuras/03_barrido_bertopic_hdbscan.png
+      hash: md5
+      md5: 58ac8653a44bb5ba2be304beb814c7ea
+      size: 116839
+    - path: docs/modeling/figuras/04_barrido_bertopic_kmeans.png
+      hash: md5
+      md5: 09afff805f3b288dca4b167990c0317d
+      size: 97339
+    - path: docs/modeling/figuras/05_comparacion_modelos.png
+      hash: md5
+      md5: f11ab2fd24e4014bdb0ba235e846d2ee
+      size: 59694
+    - path: docs/modeling/figuras/06_tamano_topicos.png
+      hash: md5
+      md5: 2789dc673667871aaabc1a0f5ffc9ae8
+      size: 38846
+    - path: docs/modeling/tablas/barrido_bertopic_hdbscan.csv
+      hash: md5
+      md5: de3f024b958d11192fbf274d6eae6fe6
+      size: 912
+    - path: docs/modeling/tablas/barrido_bertopic_kmeans.csv
+      hash: md5
+      md5: 9b49cba28956f26175d326838a291252
+      size: 419
+    - path: docs/modeling/tablas/comparacion_modelos.csv
+      hash: md5
+      md5: baf38f2c6130868f1c8c7ea4ba2bc6c1
+      size: 408
+    - path: docs/modeling/tablas/resumen_modelos.json
+      hash: md5
+      md5: 1e9d2063b71af017742312503d57647c
+      size: 1755
+    - path: docs/modeling/tablas/topicos_bertopic.csv
+      hash: md5
+      md5: 16d4683823c9f475a9dde29b738edf68
+      size: 1793
+  perfiles:
+    cmd: python scripts/deployment/construir_perfiles.py
+    deps:
+    - path: artefactos/X_embeddings.npy
+      hash: md5
+      md5: 82911142a69d765c13d5ae836a58bb7e
+      size: 14764160
+    - path: artefactos/bertopic_final
+      hash: md5
+      md5: f28f234bc391042e4feac6abba6de627.dir
+      size: 4521178
+      nfiles: 5
+    - path: artefactos/corpus_topicos.parquet
+      hash: md5
+      md5: 15730ded3f861a2e317b852fb235e14e
+      size: 41965524
+    - path: scripts/deployment/construir_perfiles.py
+      hash: md5
+      md5: 1641f6d0446f8ac232bc9db442d3a697
+      size: 1550
+    - path: src/topicos_vacantes/deployment/perfiles.py
+      hash: md5
+      md5: 2cdc6d13895d6d838adf0aac8b850cdf
+      size: 3557
+    - path: src/topicos_vacantes/visualization/estadisticas.py
+      hash: md5
+      md5: be691260f37cdcf94f1638593e855869
+      size: 6867
+    outs:
+    - path: artefactos/perfiles.json
+      hash: md5
+      md5: 5774fb16a3be6f6ed60b165fc2875ef2
+      size: 28436
