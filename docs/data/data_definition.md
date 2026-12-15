@@ -70,7 +70,7 @@ python scripts/preprocessing/main.py
 
 ### Base de datos de destino
 
-- Destino: archivo `data/processed/corpus.parquet` (generado con el script; los datos se versionan con DVC en DagsHub y se traen con `dvc pull`).
+- Destino: archivo `data/processed/corpus.parquet` (generado con el script; los datos se versionan con DVC en una carpeta compartida de Google Drive y se traen con `dvc pull`).
 - Estructura: una fila por vacante única (9.661), con las 15 columnas de `job_postings` más
   `job_summary` y `job_skills`.
 - Carga: se escribe con `pandas.DataFrame.to_parquet`, que conserva los tipos de dato.

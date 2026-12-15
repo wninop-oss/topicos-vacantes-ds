@@ -38,14 +38,20 @@ instalación de `hdbscan` o `umap-learn` falla con la versión más reciente de 
 ## Fase 4: pipeline, versionamiento y despliegue
 
 Todo el proceso anterior es un pipeline de DVC (`dvc.yaml`): adquisición, EDA, preprocesamiento,
-características, LDA, BERTopic y perfiles. Los datos y modelos se versionan con DVC en DagsHub; los
-experimentos y el modelo registrado, con MLflow. El modelo final se sirve con una API (FastAPI) y
-una interfaz web (Streamlit), empaquetadas con Docker. Detalle en el
-[documento de despliegue](docs/deployment/deploymentdoc.md).
+características, LDA, BERTopic y perfiles. Los datos y modelos se versionan con DVC en una carpeta
+compartida de Google Drive (cuenta de la universidad); los experimentos y el modelo registrado, con
+MLflow. El modelo final se sirve con una API (FastAPI) y una interfaz web (Streamlit), empaquetadas
+con Docker. Detalle en el [documento de despliegue](docs/deployment/deploymentdoc.md).
 
     pip install -e ".[mlops]"
-    dvc pull                       # trae datos y modelos de la versión actual (DagsHub)
+    dvc remote add -d --local origin "<ruta de la carpeta dvc-topicos-vacantes en su Drive>"
+    dvc pull                       # trae datos y modelos de la versión actual
     docker compose up --build      # API en http://localhost:8000/docs, interfaz en http://localhost:8501
+
+La carpeta de Drive se ve en el computador con Google Drive para escritorio. En Mac la ruta es
+`~/Library/CloudStorage/GoogleDrive-<correo>/Mi unidad/dvc-topicos-vacantes` (si la carpeta fue
+compartida con usted, primero "Agregar acceso directo a Mi unidad"); en Windows,
+`G:\Mi unidad\dvc-topicos-vacantes`. La ruta se guarda con `--local`, así que no llega a Git.
 
 Sin Docker:
 

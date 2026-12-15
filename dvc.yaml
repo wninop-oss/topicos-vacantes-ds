@@ -1,7 +1,7 @@
 # Pipeline del proyecto (DVC). Cada etapa declara de qué depende y qué produce; `dvc repro`
 # vuelve a ejecutar solo las etapas cuyas dependencias cambiaron. Los datos y modelos quedan
-# versionados en el remoto de DVC (DagsHub); las tablas y figuras de docs/ quedan en Git
-# (cache: false). Detalle en docs/deployment/deploymentdoc.md.
+# versionados en el remoto de DVC (carpeta compartida de Google Drive); las tablas y figuras de
+# docs/ quedan en Git (cache: false). Detalle en docs/deployment/deploymentdoc.md.
 stages:
   adquisicion:
     cmd: python scripts/data_acquisition/main.py
