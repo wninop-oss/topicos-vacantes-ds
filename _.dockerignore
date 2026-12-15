@@ -1,0 +1,10 @@
+.git
+.venv
+.dvc
+data/
+artefactos/
+mlruns/
+mlartifacts/
+**/__pycache__
+*.pyc
+.pytest_cache
