@@ -167,6 +167,13 @@ y `baja` por debajo. En las pruebas, una vacante completa de ingeniería de dato
 0,361 (confianza baja). La interfaz muestra la confianza junto al perfil, para que el usuario sepa
 cuándo la asignación es dudosa.
 
+**Qué se puede hacer con el despliegue:**
+
+- Consultar los 12 perfiles, con sus habilidades más pedidas y su reparto por nivel y por país, en la interfaz o en `/perfiles`.
+- Pegar la descripción de una vacante nueva, en inglés, y saber a qué perfil se parece, con su similitud y su confianza (`/asignar`).
+- Clasificar hasta 100 vacantes en una sola solicitud a la API.
+- Levantar la API y la interfaz con `docker compose up --build`, y reconstruir datos, modelos y perfiles con `dvc repro`.
+
 Las instrucciones de instalación, uso y mantenimiento están en el
 [documento de despliegue](../deployment/deploymentdoc.md), y los pantallazos del funcionamiento,
 en [`docs/deployment/evidencias/`](../deployment/evidencias/).
@@ -188,6 +195,18 @@ en [`docs/deployment/evidencias/`](../deployment/evidencias/).
    paralelo. En el camino, DagsHub cerró el registro de cuentas nuevas y los datos se movieron a
    Google Drive. Docker en Windows necesitó WSL 2. Un `.dockerignore` mal nombrado hacía lenta la
    construcción de la imagen, y la interfaz arrancaba por defecto en modo de prueba.
+
+### Problemas del despliegue y cómo se resolvieron
+
+| Problema | Cómo se resolvió |
+|---|---|
+| DagsHub, el almacenamiento previsto para DVC, cerró el registro de cuentas nuevas | Los datos y modelos se guardaron en una carpeta compartida de Google Drive, sincronizada con Google Drive para escritorio |
+| La ruta de esa carpeta cambia en cada computador | Cada integrante la configura con la opción `--local` de DVC, así no entra a Git |
+| `dvc push` no subía nada la primera vez | Se registraron los archivos con `dvc commit` antes de subirlos |
+| La imagen de Docker tardaba mucho en construirse | El archivo `.dockerignore` tenía mal el nombre; al corregirlo, los datos, los artefactos y el historial de Git dejaron de enviarse al construir |
+| Docker Desktop necesitaba WSL 2 en Windows | Se instaló WSL 2 (`wsl --install`), se reinició el equipo y quedó documentado en el despliegue |
+| La interfaz mostraba datos de ejemplo en lugar de los del modelo | Se fijó `USAR_API_FALSA=0` en `docker-compose.yml` y en las instrucciones del README |
+| La API, la interfaz y el pipeline se construían al mismo tiempo | Cada integrante trabajó en su rama, con el formato de la respuesta de la API acordado, y todo se integró con un pull request |
 
 ### Sobre los datos
 
@@ -244,8 +263,22 @@ en [`docs/deployment/evidencias/`](../deployment/evidencias/).
   ruido de las plantillas frente a agrupar por palabras. El flujo completo se puede reutilizar con
   vacantes de otros mercados.
 
-Los resultados describen una semana de enero de 2024 y un mercado angloparlante (84% Estados
-Unidos), así que no se deben generalizar a otros mercados, en particular a Latinoamérica.
+### Limitaciones
+
+- **Los datos:** una semana de enero de 2024, en inglés y en un 84% de Estados Unidos. Los perfiles
+  no se deben generalizar a otros periodos ni a otros mercados, en particular a Latinoamérica.
+- **El nivel del cargo:** sale del título con reglas, y el 52,6% de los títulos no menciona ningún
+  nivel.
+- **Las habilidades:** vienen del dataset, extraídas con reconocimiento de entidades (NER), con
+  variantes del mismo nombre y algunos errores.
+- **Un solo perfil por vacante:** el modelo asigna el más cercano, aunque muchas vacantes mezclan
+  perfiles. Toda vacante recibe un perfil, incluso si no es de datos; la confianza baja es la señal
+  de que la asignación es dudosa.
+- **El modelo desplegado:** decide por cercanía a los centroides y coincide en el 76,0% de las
+  vacantes con la asignación del entrenamiento.
+- **El despliegue:** corre en un computador con Docker, sin autenticación, HTTPS ni monitoreo. Los
+  datos solo los puede descargar quien tenga acceso a la carpeta de Drive; sin acceso,
+  `dvc repro` regenera todo desde Kaggle, en cerca de una hora.
 
 ### Áreas de mejora y oportunidades
 
