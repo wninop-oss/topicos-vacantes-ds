@@ -33,6 +33,25 @@ flowchart LR
 
 Flujo de una asignación: el usuario pega una vacante en la interfaz → la interfaz hace `POST /asignar` a la API → `AsignadorTopicos` limpia el texto (misma limpieza de la Fase 2), calcula su embedding y lo compara con el centroide de cada tópico por similitud coseno → la API une el resultado con los datos del perfil, califica la confianza y responde.
 
+### Pipeline del proyecto y versionamiento
+
+Todo el proyecto es un pipeline de DVC (`dvc.yaml`): `dvc repro` ejecuta en orden las siete etapas y solo repite las que cambiaron.
+
+| Etapa | Script | Produce |
+|---|---|---|
+| `adquisicion` | `scripts/data_acquisition/main.py` | `data/raw/`, `data/processed/corpus.parquet` |
+| `eda` | `scripts/eda/main.py` | tablas y gráficos de `docs/data/` |
+| `preprocesamiento` | `scripts/preprocessing/main.py` | `data/processed/corpus_limpio.parquet` |
+| `caracteristicas` | `scripts/feature_extraction/main.py` | bolsa de palabras y embeddings en `artefactos/` |
+| `entrenar_lda` | `scripts/training/main.py --etapa lda` | `artefactos/lda_final.pkl` |
+| `entrenar_bertopic` | `scripts/training/main.py --etapa bertopic` | `artefactos/bertopic_final/` |
+| `perfiles` | `scripts/deployment/construir_perfiles.py` | `artefactos/perfiles.json` |
+
+- **Datos y modelos:** fuera de Git, versionados con DVC en la carpeta compartida `dvc-topicos-vacantes` de Google Drive. En Git queda su huella (`dvc.lock`); para volver a una versión anterior: `git checkout <commit>` y `dvc checkout`.
+- **Tablas, figuras y métricas** de `docs/` se generan en el pipeline y quedan en Git; `dvc metrics show` las resume.
+- **Experimentos:** las 28 configuraciones de los barridos de LDA y BERTopic y los dos modelos finales quedan registrados en MLflow con sus parámetros y métricas. El modelo final está en el Model Registry como `topicos-vacantes`, versión 1.
+- **Limitación:** la ruta de la carpeta de Drive se configura con `--local` en cada computador, así que solo quien tenga acceso a la carpeta puede hacer `dvc pull`. Sin acceso, `dvc repro` regenera todo desde Kaggle (cerca de una hora).
+
 ## Código de despliegue
 
 - **Archivo principal:** `src/topicos_vacantes/deployment/api.py` (la aplicación FastAPI). Se arranca con `scripts/deployment/main.py`, o con `uvicorn` dentro de Docker.
