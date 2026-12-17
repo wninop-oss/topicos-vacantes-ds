@@ -73,6 +73,12 @@ confianza y qué habilidades pide ese perfil.
 | Tópico más grande | 19,1% | **15,2%** |
 | Tiempo de entrenamiento (CPU) | 227 s | **17 s** (más 17 minutos de embeddings, que se calculan una vez) |
 
+![Comparación de las métricas de LDA y BERTopic](../modeling/figuras/05_comparacion_modelos.png)
+
+![Vacantes por tópico en LDA y en BERTopic](../modeling/figuras/06_tamano_topicos.png)
+
+*En BERTopic ningún tópico domina: el más grande reúne el 15,2% de las vacantes.*
+
 - **Tópicos útiles.** LDA dedicó casi la mitad de sus tópicos a las plantillas de los anuncios:
   beneficios, instrucciones de postulación, presentación de la empresa y la plantilla de una
   agencia. BERTopic agrupa por significado, y la mayoría de esas plantillas dejan de formar
