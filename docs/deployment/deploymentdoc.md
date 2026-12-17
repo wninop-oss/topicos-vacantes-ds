@@ -47,7 +47,7 @@ Todo el proyecto es un pipeline de DVC (`dvc.yaml`): `dvc repro` ejecuta en orde
 | `entrenar_bertopic` | `scripts/training/main.py --etapa bertopic` | `artefactos/bertopic_final/` |
 | `perfiles` | `scripts/deployment/construir_perfiles.py` | `artefactos/perfiles.json` |
 
-- **Datos y modelos:** fuera de Git, versionados con DVC en la carpeta compartida `dvc-topicos-vacantes` de Google Drive. En Git queda su huella (`dvc.lock`); para volver a una versión anterior: `git checkout <commit>` y `dvc checkout`.
+- **Datos y modelos:** fuera de Git, versionados con DVC en la carpeta compartida [`dvc-topicos-vacantes`](https://drive.google.com/drive/folders/1gRtXbs4M8cJYSpcZGqnUmfCdOYyrPAUm?usp=sharing) de Google Drive (acceso para el equipo y el profesor). En Git queda su huella (`dvc.lock`); para volver a una versión anterior: `git checkout <commit>` y `dvc checkout`.
 - **Tablas, figuras y métricas** de `docs/` se generan en el pipeline y quedan en Git; `dvc metrics show` las resume.
 - **Experimentos:** las 28 configuraciones de los barridos de LDA y BERTopic y los dos modelos finales quedan registrados en MLflow con sus parámetros y métricas. El modelo final está en el Model Registry como `topicos-vacantes`, versión 1.
 - **Limitación:** la ruta de la carpeta de Drive se configura con `--local` en cada computador, así que solo quien tenga acceso a la carpeta puede hacer `dvc pull`. Sin acceso, `dvc repro` regenera todo desde Kaggle (cerca de una hora).
@@ -156,3 +156,16 @@ La **confianza** compara la similitud con las de las vacantes de entrenamiento: 
     - La interfaz muestra el aviso "Modo de prueba": falta `USAR_API_FALSA=0` (ya está en `docker-compose.yml`; sin Docker, definirla al arrancar Streamlit).
     - `docker` no responde o Docker Desktop no abre en Windows: comprobar que WSL 2 esté instalado (`wsl --status`) y que se reinició el equipo después de instalarlo.
     - El build tarda demasiado: comprobar que el archivo se llame `.dockerignore` (con punto, sin guion bajo al inicio); si no, Docker envía `data/`, `artefactos/` y `.git` al construir.
+
+## Evidencias
+
+Pantallazos del funcionamiento, en `docs/deployment/evidencias/`:
+
+- [Pruebas (24 passed) y API con el modelo real respondiendo a /salud, /perfiles y /asignar](evidencias/01_pruebas_y_api.png)
+- [Documentación interactiva de la API (/docs) con sus cuatro rutas](evidencias/02_api_docs.png)
+- [Interfaz: perfiles del mercado](evidencias/03_interfaz_perfiles.png)
+- [Interfaz: detalle de un perfil con sus habilidades](evidencias/04_interfaz_detalle_perfil.png)
+- [Interfaz: vacante de ejemplo (Ingeniero de datos)](evidencias/05_interfaz_vacante.png)
+- [Interfaz: resultado de la asignación con la API real](evidencias/06_interfaz_asignacion.png)
+- [Pull request #2: integración de la API, la interfaz y Docker](evidencias/07_pull_request.png)
+- [Historial de Git con la entrega de la Fase 4](evidencias/08_historial_git.png)

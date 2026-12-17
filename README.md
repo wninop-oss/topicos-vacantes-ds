@@ -39,7 +39,7 @@ instalación de `hdbscan` o `umap-learn` falla con la versión más reciente de 
 
 Todo el proceso anterior es un pipeline de DVC (`dvc.yaml`): adquisición, EDA, preprocesamiento,
 características, LDA, BERTopic y perfiles. Los datos y modelos se versionan con DVC en una carpeta
-compartida de Google Drive (cuenta de la universidad); los experimentos y el modelo registrado, con
+[compartida de Google Drive](https://drive.google.com/drive/folders/1gRtXbs4M8cJYSpcZGqnUmfCdOYyrPAUm?usp=sharing) (cuenta de la universidad); los experimentos y el modelo registrado, con
 MLflow. El modelo final se sirve con una API (FastAPI) y una interfaz web (Streamlit), empaquetadas
 con Docker. Detalle en el [documento de despliegue](docs/deployment/deploymentdoc.md).
 
