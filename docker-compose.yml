@@ -1,0 +1,31 @@
+# Levanta la API (http://localhost:8000/docs) y la interfaz (http://localhost:8501).
+# Antes: `dvc pull`, para que exista la carpeta artefactos/.
+#   docker compose up --build
+services:
+  api:
+    build:
+      context: .
+      target: api
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./artefactos:/app/artefactos:ro   # modelo y perfiles traídos con dvc pull
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/salud')"]
+      interval: 15s
+      timeout: 5s
+      start_period: 90s
+      retries: 5
+
+  app:
+    build:
+      context: .
+      target: app
+    ports:
+      - "8501:8501"
+    environment:
+      API_URL: http://api:8000
+      USAR_API_FALSA: "0"   # 0 = usa la API real; 1 = datos de ejemplo
+    depends_on:
+      api:
+        condition: service_healthy
