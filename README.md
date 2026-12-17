@@ -57,7 +57,9 @@ Sin Docker:
 
     pip install -e ".[api,app]"
     python scripts/deployment/main.py          # API
-    streamlit run app/streamlit_app.py         # interfaz (en otra terminal)
+    USAR_API_FALSA=0 streamlit run app/streamlit_app.py   # interfaz (en otra terminal)
+
+En Windows (PowerShell), la interfaz se inicia con `$env:USAR_API_FALSA="0"; streamlit run app/streamlit_app.py`.
 
 Para reentrenar, `dvc repro` ejecuta solo las etapas que cambiaron (requiere
 `pip install -e ".[modelado,mlops]"`); `dvc metrics show` resume las métricas y `mlflow ui` abre
