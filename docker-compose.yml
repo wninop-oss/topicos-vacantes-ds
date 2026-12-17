@@ -25,6 +25,7 @@ services:
       - "8501:8501"
     environment:
       API_URL: http://api:8000
+      USAR_API_FALSA: "0"   # 0 = usa la API real; 1 = datos de ejemplo
     depends_on:
       api:
         condition: service_healthy
